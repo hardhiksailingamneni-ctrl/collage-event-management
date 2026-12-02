@@ -1,0 +1,1359 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="CampusConnect - Official College Event Management Portal for Annual College Fest 2026.">
+    <title>CampusConnect - College Event Management</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet">
+    <style>
+        /* ==========================================================================
+           CampusConnect - Pure HTML & CSS Stylesheet
+           ========================================================================== */
+
+        :root {
+            --bg-page: #f6f8fc;
+            --bg-surface: #ffffff;
+            --bg-subtle: #eef2f9;
+            --bg-dark: #0f172a;
+            --bg-dark-elevated: #1e293b;
+
+            --text-primary: #0f172a;
+            --text-secondary: #475569;
+            --text-muted: #64748b;
+            --text-inverse: #f8fafc;
+
+            --primary: #4f46e5;
+            --primary-hover: #4338ca;
+            --primary-soft: rgba(79, 70, 229, 0.1);
+
+            --accent: #06b6d4;
+            --success: #059669;
+            --success-bg: #ecfdf5;
+            --cultural-color: #db2777;
+            --seminar-color: #0891b2;
+
+            --border-light: #e2e8f0;
+            --border-medium: #cbd5e1;
+
+            --radius-sm: 8px;
+            --radius-md: 12px;
+            --radius-lg: 18px;
+            --radius-xl: 24px;
+            --radius-pill: 999px;
+
+            --shadow-sm: 0 1px 3px rgba(15, 23, 42, 0.06), 0 1px 2px rgba(15, 23, 42, 0.04);
+            --shadow-md: 0 10px 25px -5px rgba(15, 23, 42, 0.08), 0 4px 10px -2px rgba(15, 23, 42, 0.04);
+            --shadow-lg: 0 20px 40px -12px rgba(15, 23, 42, 0.18);
+
+            --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+            --container-max: 1200px;
+            --header-height: 72px;
+        }
+
+        /* Reset & Base Styles */
+        *,
+        *::before,
+        *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        html {
+            scroll-behavior: smooth;
+            scroll-padding-top: var(--header-height);
+            font-size: 16px;
+        }
+
+        body {
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            line-height: 1.6;
+            -webkit-font-smoothing: antialiased;
+            overflow-x: hidden;
+        }
+
+        h1, h2, h3, h4 {
+            font-family: 'Plus Jakarta Sans', 'Inter', sans-serif;
+            color: var(--text-primary);
+            line-height: 1.25;
+            letter-spacing: -0.02em;
+        }
+
+        img {
+            display: block;
+            max-width: 100%;
+            height: auto;
+        }
+
+        a {
+            color: var(--primary);
+            text-decoration: none;
+            transition: color var(--transition), background-color var(--transition), border-color var(--transition);
+        }
+
+        a:hover {
+            color: var(--primary-hover);
+        }
+
+        button,
+        input,
+        select,
+        textarea {
+            font-family: inherit;
+        }
+
+        :focus-visible {
+            outline: 3px solid var(--primary);
+            outline-offset: 2px;
+        }
+
+        .skip-link {
+            position: fixed;
+            top: -100px;
+            left: 16px;
+            z-index: 2000;
+            background: var(--primary);
+            color: #ffffff;
+            padding: 10px 18px;
+            border-radius: var(--radius-sm);
+            font-weight: 600;
+            transition: top var(--transition);
+        }
+
+        .skip-link:focus {
+            top: 16px;
+        }
+
+        .container {
+            width: 100%;
+            max-width: var(--container-max);
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ==========================================================================
+           Buttons
+           ========================================================================== */
+        .btn {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+            padding: 12px 22px;
+            font-size: 0.95rem;
+            font-weight: 600;
+            border-radius: var(--radius-md);
+            border: 1px solid transparent;
+            cursor: pointer;
+            transition: transform var(--transition), background-color var(--transition), border-color var(--transition), box-shadow var(--transition), color var(--transition);
+        }
+
+        .btn:active {
+            transform: scale(0.98);
+        }
+
+        .btn-sm {
+            padding: 8px 14px;
+            font-size: 0.85rem;
+            border-radius: var(--radius-sm);
+        }
+
+        .btn-block {
+            width: 100%;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, var(--primary) 0%, #6366f1 100%);
+            color: #ffffff;
+            box-shadow: 0 6px 16px rgba(79, 70, 229, 0.28);
+        }
+
+        .btn-primary:hover {
+            background: linear-gradient(135deg, var(--primary-hover) 0%, var(--primary) 100%);
+            color: #ffffff;
+            box-shadow: 0 8px 20px rgba(79, 70, 229, 0.36);
+        }
+
+        .btn-secondary {
+            background-color: var(--bg-subtle);
+            color: var(--text-primary);
+            border-color: var(--border-light);
+        }
+
+        .btn-secondary:hover {
+            background-color: #e2e8f0;
+            color: var(--text-primary);
+        }
+
+        .btn-outline {
+            background-color: transparent;
+            color: var(--text-primary);
+            border-color: var(--border-medium);
+        }
+
+        .btn-outline:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .btn-glass {
+            background-color: rgba(255, 255, 255, 0.14);
+            color: #ffffff;
+            border-color: rgba(255, 255, 255, 0.3);
+            backdrop-filter: blur(8px);
+        }
+
+        .btn-glass:hover {
+            background-color: rgba(255, 255, 255, 0.24);
+            color: #ffffff;
+        }
+
+        /* ==========================================================================
+           Header & CSS-Only Mobile Menu
+           ========================================================================== */
+        .site-header {
+            position: sticky;
+            top: 0;
+            z-index: 900;
+            height: var(--header-height);
+            background-color: rgba(255, 255, 255, 0.92);
+            backdrop-filter: blur(14px);
+            border-bottom: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .header-inner {
+            height: 100%;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 20px;
+        }
+
+        .logo {
+            display: inline-flex;
+            align-items: center;
+            gap: 10px;
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 800;
+            color: var(--text-primary);
+        }
+
+        .logo-mark {
+            display: grid;
+            place-items: center;
+            width: 38px;
+            height: 38px;
+            border-radius: 10px;
+            background: linear-gradient(135deg, var(--primary) 0%, var(--accent) 100%);
+            color: #ffffff;
+            font-size: 0.95rem;
+            font-weight: 800;
+            letter-spacing: -0.03em;
+        }
+
+        .logo-text span {
+            color: var(--primary);
+        }
+
+        .nav-checkbox {
+            display: none;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            justify-content: center;
+            gap: 5px;
+            width: 42px;
+            height: 42px;
+            background: transparent;
+            border: 1px solid var(--border-light);
+            border-radius: var(--radius-sm);
+            cursor: pointer;
+        }
+
+        .hamburger-line {
+            width: 20px;
+            height: 2px;
+            background-color: var(--text-primary);
+            margin: 0 auto;
+            border-radius: 2px;
+            transition: transform var(--transition), opacity var(--transition);
+        }
+
+        .primary-nav {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .nav-link {
+            padding: 8px 14px;
+            border-radius: var(--radius-sm);
+            font-size: 0.95rem;
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .nav-link:hover {
+            color: var(--primary);
+            background-color: var(--primary-soft);
+        }
+
+        .nav-cta {
+            margin-left: 8px;
+        }
+
+        /* ==========================================================================
+           Hero Section
+           ========================================================================== */
+        .hero {
+            position: relative;
+            min-height: calc(100vh - var(--header-height));
+            max-height: 780px;
+            display: flex;
+            align-items: center;
+            overflow: hidden;
+            background-color: var(--bg-dark);
+            color: var(--text-inverse);
+        }
+
+        .hero-media {
+            position: absolute;
+            inset: 0;
+            z-index: 0;
+        }
+
+        .hero-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            object-position: center;
+        }
+
+        .hero-overlay {
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(
+                105deg,
+                rgba(15, 23, 42, 0.92) 0%,
+                rgba(15, 23, 42, 0.78) 52%,
+                rgba(15, 23, 42, 0.48) 100%
+            );
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 1;
+            padding: 64px 24px;
+            display: grid;
+            grid-template-columns: 1.35fr 0.65fr;
+            gap: 40px;
+            align-items: end;
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 6px 14px;
+            border-radius: var(--radius-pill);
+            background-color: rgba(99, 102, 241, 0.25);
+            border: 1px solid rgba(165, 180, 252, 0.4);
+            color: #e0e7ff;
+            font-size: 0.85rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+        }
+
+        .hero-text h1 {
+            color: #ffffff;
+            font-size: clamp(2.2rem, 5vw, 3.75rem);
+            font-weight: 800;
+            margin-bottom: 12px;
+        }
+
+        .hero-tagline {
+            font-size: clamp(1rem, 2vw, 1.25rem);
+            font-weight: 600;
+            color: #67e8f9;
+            margin-bottom: 16px;
+        }
+
+        .hero-subtext {
+            max-width: 580px;
+            color: #cbd5e1;
+            font-size: 1.02rem;
+            margin-bottom: 28px;
+        }
+
+        .hero-actions {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 14px;
+        }
+
+        .hero-stats {
+            display: grid;
+            grid-template-columns: 1fr;
+            gap: 14px;
+        }
+
+        .stat-card {
+            background-color: rgba(15, 23, 42, 0.72);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(10px);
+            border-radius: var(--radius-md);
+            padding: 18px 20px;
+            display: flex;
+            align-items: baseline;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .stat-number {
+            font-family: 'Plus Jakarta Sans', sans-serif;
+            font-size: 1.75rem;
+            font-weight: 800;
+            color: #ffffff;
+        }
+
+        .stat-label {
+            font-size: 0.9rem;
+            color: #cbd5e1;
+            font-weight: 500;
+        }
+
+        /* ==========================================================================
+           Sections & Typography
+           ========================================================================== */
+        .section {
+            padding: 84px 0;
+        }
+
+        .section-header {
+            margin-bottom: 36px;
+        }
+
+        .section-eyebrow {
+            display: inline-block;
+            font-size: 0.8rem;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.08em;
+            color: var(--primary);
+            margin-bottom: 8px;
+        }
+
+        .section-header h2 {
+            font-size: clamp(1.75rem, 3.2vw, 2.4rem);
+            font-weight: 800;
+            margin-bottom: 10px;
+        }
+
+        .section-subtitle {
+            max-width: 640px;
+            color: var(--text-secondary);
+            font-size: 1rem;
+        }
+
+        /* ==========================================================================
+           Events Section & CSS-Only Category Tabs (:checked)
+           ========================================================================== */
+        .events-section {
+            background-color: var(--bg-page);
+        }
+
+        .filter-radio {
+            display: none;
+        }
+
+        .filter-pills {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            margin-bottom: 32px;
+            background-color: var(--bg-surface);
+            padding: 14px 18px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-sm);
+        }
+
+        .filter-label {
+            padding: 8px 18px;
+            border-radius: var(--radius-pill);
+            border: 1px solid var(--border-light);
+            background-color: var(--bg-subtle);
+            color: var(--text-secondary);
+            font-size: 0.88rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all var(--transition);
+            user-select: none;
+        }
+
+        .filter-label:hover {
+            border-color: var(--primary);
+            color: var(--primary);
+        }
+
+        #cat-all:checked ~ .filter-pills label[for="cat-all"],
+        #cat-tech:checked ~ .filter-pills label[for="cat-tech"],
+        #cat-cultural:checked ~ .filter-pills label[for="cat-cultural"],
+        #cat-seminar:checked ~ .filter-pills label[for="cat-seminar"] {
+            background-color: var(--primary);
+            border-color: var(--primary);
+            color: #ffffff;
+        }
+
+        #cat-tech:checked ~ .event-container .card:not([data-category="tech"]),
+        #cat-cultural:checked ~ .event-container .card:not([data-category="cultural"]),
+        #cat-seminar:checked ~ .event-container .card:not([data-category="seminar"]) {
+            display: none;
+        }
+
+        .event-container {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 26px;
+        }
+
+        .card {
+            background-color: var(--bg-surface);
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition), box-shadow var(--transition), border-color var(--transition);
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: var(--shadow-md);
+            border-color: #c7d2fe;
+        }
+
+        .card-media {
+            position: relative;
+            height: 196px;
+            overflow: hidden;
+            background-color: var(--bg-subtle);
+        }
+
+        .card-media img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover .card-media img {
+            transform: scale(1.05);
+        }
+
+        .card-badge {
+            position: absolute;
+            top: 12px;
+            left: 12px;
+            padding: 4px 11px;
+            border-radius: var(--radius-pill);
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.03em;
+            text-transform: uppercase;
+            color: #ffffff;
+            backdrop-filter: blur(6px);
+        }
+
+        .badge-tech {
+            background-color: rgba(79, 70, 229, 0.92);
+        }
+
+        .badge-cultural {
+            background-color: rgba(219, 39, 119, 0.92);
+        }
+
+        .badge-seminar {
+            background-color: rgba(8, 145, 178, 0.92);
+        }
+
+        .card-body {
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            flex: 1;
+        }
+
+        .card-meta {
+            display: flex;
+            justify-content: space-between;
+            gap: 8px;
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            font-weight: 500;
+            margin-bottom: 8px;
+        }
+
+        .card h3 {
+            font-size: 1.2rem;
+            font-weight: 700;
+            margin-bottom: 8px;
+        }
+
+        .card p {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            margin-bottom: 20px;
+            flex: 1;
+        }
+
+        .card-footer {
+            display: flex;
+            gap: 10px;
+            padding-top: 14px;
+            border-top: 1px solid var(--border-light);
+        }
+
+        .card-footer .btn,
+        .card-footer a {
+            flex: 1;
+        }
+
+        /* ==========================================================================
+           Gallery Section
+           ========================================================================== */
+        .gallery-section {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-light);
+            border-bottom: 1px solid var(--border-light);
+        }
+
+        .gallery {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 20px;
+        }
+
+        .gallery-item {
+            position: relative;
+            border-radius: var(--radius-md);
+            overflow: hidden;
+            aspect-ratio: 4 / 3;
+            background-color: var(--bg-subtle);
+            box-shadow: var(--shadow-sm);
+            transition: transform var(--transition), box-shadow var(--transition);
+        }
+
+        .gallery-item:hover {
+            transform: translateY(-4px);
+            box-shadow: var(--shadow-md);
+        }
+
+        .gallery-item img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            transition: transform 0.35s ease;
+        }
+
+        .gallery-item:hover img {
+            transform: scale(1.06);
+        }
+
+        .gallery-caption {
+            position: absolute;
+            inset: auto 0 0 0;
+            padding: 12px 14px;
+            background: linear-gradient(to top, rgba(15, 23, 42, 0.86), transparent);
+            color: #ffffff;
+            font-size: 0.85rem;
+            font-weight: 600;
+        }
+
+        /* ==========================================================================
+           Registration Section
+           ========================================================================== */
+        .register-section {
+            background-color: var(--bg-page);
+        }
+
+        .register-grid {
+            display: grid;
+            grid-template-columns: 0.9fr 1.1fr;
+            gap: 44px;
+            align-items: start;
+        }
+
+        .register-info p {
+            color: var(--text-secondary);
+            margin-bottom: 20px;
+        }
+
+        .perks-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 12px;
+            margin-bottom: 24px;
+        }
+
+        .perks-list li {
+            position: relative;
+            padding-left: 26px;
+            color: var(--text-primary);
+            font-size: 0.95rem;
+        }
+
+        .perks-list li::before {
+            content: "✓";
+            position: absolute;
+            left: 0;
+            top: 0;
+            color: var(--success);
+            font-weight: 800;
+        }
+
+        .info-callout {
+            padding: 16px 18px;
+            background-color: var(--bg-surface);
+            border: 1px solid var(--border-light);
+            border-left: 4px solid var(--primary);
+            border-radius: var(--radius-md);
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+
+        .info-callout strong {
+            color: var(--text-primary);
+        }
+
+        .register-card {
+            background-color: var(--bg-surface);
+            padding: 32px;
+            border-radius: var(--radius-xl);
+            border: 1px solid var(--border-light);
+            box-shadow: var(--shadow-md);
+        }
+
+        .form-group {
+            margin-bottom: 18px;
+        }
+
+        .form-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .form-group label {
+            display: block;
+            font-size: 0.88rem;
+            font-weight: 600;
+            color: var(--text-primary);
+            margin-bottom: 6px;
+        }
+
+        .form-group input,
+        .form-group select {
+            width: 100%;
+            padding: 12px 14px;
+            border-radius: var(--radius-md);
+            border: 1px solid var(--border-medium);
+            background-color: var(--bg-page);
+            color: var(--text-primary);
+            font-size: 0.95rem;
+            transition: border-color var(--transition), box-shadow var(--transition), background-color var(--transition);
+        }
+
+        .form-group input:focus,
+        .form-group select:focus {
+            outline: none;
+            border-color: var(--primary);
+            background-color: #ffffff;
+            box-shadow: 0 0 0 3px var(--primary-soft);
+        }
+
+        .form-group input:valid:not(:placeholder-shown) {
+            border-color: var(--success);
+        }
+
+        .form-check {
+            display: flex;
+            align-items: flex-start;
+            gap: 10px;
+            margin-bottom: 20px;
+        }
+
+        .form-check input[type="checkbox"] {
+            width: 18px;
+            height: 18px;
+            margin-top: 2px;
+            accent-color: var(--primary);
+            cursor: pointer;
+        }
+
+        .form-check label {
+            font-size: 0.86rem;
+            color: var(--text-secondary);
+            cursor: pointer;
+        }
+
+        /* ==========================================================================
+           Contact Section
+           ========================================================================== */
+        .contact-section {
+            background-color: var(--bg-surface);
+            border-top: 1px solid var(--border-light);
+        }
+
+        .contact-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 24px;
+        }
+
+        .contact-card {
+            background-color: var(--bg-page);
+            padding: 24px;
+            border-radius: var(--radius-lg);
+            border: 1px solid var(--border-light);
+        }
+
+        .contact-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 10px;
+        }
+
+        .contact-card p {
+            color: var(--text-secondary);
+            font-size: 0.94rem;
+            margin-bottom: 6px;
+        }
+
+        /* ==========================================================================
+           Footer
+           ========================================================================== */
+        .site-footer {
+            background-color: var(--bg-dark);
+            color: #cbd5e1;
+            padding: 28px 0;
+        }
+
+        .footer-inner {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: space-between;
+            gap: 16px;
+            font-size: 0.9rem;
+        }
+
+        .footer-links {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 18px;
+        }
+
+        .footer-links a {
+            color: #cbd5e1;
+        }
+
+        .footer-links a:hover {
+            color: #ffffff;
+        }
+
+        /* ==========================================================================
+           Responsive Breakpoints
+           ========================================================================== */
+        @media (max-width: 1024px) {
+            .hero-content {
+                grid-template-columns: 1fr;
+                align-items: start;
+            }
+
+            .hero-stats {
+                grid-template-columns: repeat(3, 1fr);
+            }
+
+            .event-container {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .gallery {
+                grid-template-columns: repeat(2, 1fr);
+            }
+
+            .register-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .contact-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .nav-toggle {
+                display: flex;
+            }
+
+            .primary-nav {
+                position: fixed;
+                top: var(--header-height);
+                left: 0;
+                right: 0;
+                background-color: var(--bg-surface);
+                border-bottom: 1px solid var(--border-light);
+                flex-direction: column;
+                align-items: stretch;
+                padding: 16px 24px 24px;
+                gap: 6px;
+                box-shadow: var(--shadow-md);
+                display: none;
+            }
+
+            .nav-checkbox:checked ~ .primary-nav {
+                display: flex;
+            }
+
+            .nav-checkbox:checked + .nav-toggle .hamburger-line:nth-child(1) {
+                transform: translateY(7px) rotate(45deg);
+            }
+
+            .nav-checkbox:checked + .nav-toggle .hamburger-line:nth-child(2) {
+                opacity: 0;
+            }
+
+            .nav-checkbox:checked + .nav-toggle .hamburger-line:nth-child(3) {
+                transform: translateY(-7px) rotate(-45deg);
+            }
+
+            .nav-cta {
+                margin-left: 0;
+                margin-top: 8px;
+            }
+
+            .hero {
+                min-height: auto;
+                max-height: none;
+            }
+
+            .hero-stats {
+                grid-template-columns: 1fr;
+            }
+
+            .event-container {
+                grid-template-columns: 1fr;
+            }
+
+            .form-row {
+                grid-template-columns: 1fr;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .gallery {
+                grid-template-columns: 1fr;
+            }
+
+            .register-card {
+                padding: 22px 18px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+
+    <header class="site-header" id="top">
+        <div class="container header-inner">
+            <a href="#home" class="logo" aria-label="CampusConnect Home">
+                <span class="logo-mark" aria-hidden="true">CC</span>
+                <span class="logo-text">Campus<span>Connect</span></span>
+            </a>
+
+            <input type="checkbox" id="navCheckbox" class="nav-checkbox" aria-hidden="true">
+            <label for="navCheckbox" class="nav-toggle" aria-label="Toggle navigation menu">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </label>
+
+            <nav class="primary-nav" aria-label="Primary Navigation">
+                <a href="#home" class="nav-link">Home</a>
+                <a href="#events" class="nav-link">Events</a>
+                <a href="#gallery" class="nav-link">Gallery</a>
+                <a href="#register" class="nav-link">Register</a>
+                <a href="#contact" class="nav-link">Contact</a>
+                <a href="#register" class="btn btn-sm btn-outline nav-cta">Get Pass</a>
+            </nav>
+        </div>
+    </header>
+
+    <main id="main-content">
+        <!-- Hero Section -->
+        <section id="home" class="hero">
+            <div class="hero-media">
+                <img src="https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSGRIP3H1yj6IfAB6Ix2W76taHVnajWGuK5K0As7k4wJA&s=10"
+                    alt="College Campus courtyard during annual fest">
+                <div class="hero-overlay"></div>
+            </div>
+
+            <div class="container hero-content">
+                <div class="hero-text">
+                    <span class="hero-badge">Annual College Fest • 2026 Edition</span>
+                    <h1>Annual College Fest 2026</h1>
+                    <p class="hero-tagline">Innovation • Culture • Technology • Fun</p>
+                    <p class="hero-subtext">
+                        Join students, creators, speakers, and performers across three days of coding marathons,
+                        stage showcases, workshops, and campus celebrations.
+                    </p>
+                    <div class="hero-actions">
+                        <a href="#events" class="btn btn-primary">Explore Events</a>
+                        <a href="#register" class="btn btn-glass">Register Now</a>
+                    </div>
+                </div>
+
+                <div class="hero-stats" aria-label="Fest highlights">
+                    <div class="stat-card">
+                        <span class="stat-number">24</span>
+                        <span class="stat-label">Hour Hackathon</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">18</span>
+                        <span class="stat-label">Live Events</span>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-number">2,500+</span>
+                        <span class="stat-label">Student Attendees</span>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Featured Events Section -->
+        <section id="events" class="section events-section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">Lineup & Schedule</span>
+                        <h2>Featured Events</h2>
+                        <p class="section-subtitle">
+                            Switch category tabs to browse competitions, cultural showcases, and technical talks.
+                        </p>
+                    </div>
+                </div>
+
+                <!-- Pure CSS Category Filter Radios -->
+                <input type="radio" name="eventCategory" id="cat-all" class="filter-radio" checked>
+                <input type="radio" name="eventCategory" id="cat-tech" class="filter-radio">
+                <input type="radio" name="eventCategory" id="cat-cultural" class="filter-radio">
+                <input type="radio" name="eventCategory" id="cat-seminar" class="filter-radio">
+
+                <div class="filter-pills" role="group" aria-label="Filter events by category">
+                    <label for="cat-all" class="filter-label">All Events</label>
+                    <label for="cat-tech" class="filter-label">Tech & Coding</label>
+                    <label for="cat-cultural" class="filter-label">Cultural</label>
+                    <label for="cat-seminar" class="filter-label">Seminars</label>
+                </div>
+
+                <div class="event-container">
+                    <article class="card" data-category="tech">
+                        <div class="card-media">
+                            <img src="https://images.unsplash.com/photo-1516321318423-f06f85e504b3?w=500"
+                                alt="24-Hour Hackathon">
+                            <span class="card-badge badge-tech">Tech</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Day 1 • Innovation Lab</span>
+                                <span>Teams of 2–4</span>
+                            </div>
+                            <h3>24-Hour Hackathon</h3>
+                            <p>Compete with talented coders and build innovative projects.</p>
+                            <div class="card-footer">
+                                <a href="#register" class="btn btn-sm btn-primary">Register</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="cultural">
+                        <div class="card-media">
+                            <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?w=500"
+                                alt="Cultural Fest">
+                            <span class="card-badge badge-cultural">Cultural</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Day 2 • Amphitheatre</span>
+                                <span>Solo & Group</span>
+                            </div>
+                            <h3>Cultural Night</h3>
+                            <p>Dance, music, drama, and entertainment performances.</p>
+                            <div class="card-footer">
+                                <a href="#register" class="btn btn-sm btn-primary">Register</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="seminar">
+                        <div class="card-media">
+                            <img src="https://images.unsplash.com/photo-1505373877841-8d25f7d46678?w=500"
+                                alt="Seminar">
+                            <span class="card-badge badge-seminar">Seminar</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Day 1 • Auditorium A</span>
+                                <span>AI & Cloud</span>
+                            </div>
+                            <h3>Tech Seminar</h3>
+                            <p>Industry experts sharing knowledge on AI and Cloud Computing.</p>
+                            <div class="card-footer">
+                                <a href="#register" class="btn btn-sm btn-primary">Register</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="tech">
+                        <div class="card-media">
+                            <img src="https://images.unsplash.com/photo-1485827404703-89b55fcc595e?w=500"
+                                alt="Robotics Arena">
+                            <span class="card-badge badge-tech">Tech</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Day 2 • Courtyard</span>
+                                <span>Line & RC Bots</span>
+                            </div>
+                            <h3>BotWars Robotics Arena</h3>
+                            <p>Build, calibrate, and race autonomous and wireless bots on obstacle tracks.</p>
+                            <div class="card-footer">
+                                <a href="#register" class="btn btn-sm btn-primary">Register</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="cultural">
+                        <div class="card-media">
+                            <img src="https://images.unsplash.com/photo-1501281668745-f7f57925c3b4?w=500"
+                                alt="Battle of the Bands">
+                            <span class="card-badge badge-cultural">Cultural</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Day 3 • Main Stage</span>
+                                <span>Live Music</span>
+                            </div>
+                            <h3>Battle of the Bands</h3>
+                            <p>Campus and visiting bands go head-to-head with original sets and crowd favorites.</p>
+                            <div class="card-footer">
+                                <a href="#register" class="btn btn-sm btn-primary">Register</a>
+                            </div>
+                        </div>
+                    </article>
+
+                    <article class="card" data-category="seminar">
+                        <div class="card-media">
+                            <img src="https://images.unsplash.com/photo-1540575467063-178a50c2df87?w=500"
+                                alt="Product and UX Talk">
+                            <span class="card-badge badge-seminar">Seminar</span>
+                        </div>
+                        <div class="card-body">
+                            <div class="card-meta">
+                                <span>Day 3 • Room 204</span>
+                                <span>Product & Design</span>
+                            </div>
+                            <h3>Product & UX Leadership Talk</h3>
+                            <p>Practical insights on human-centered design, career portfolios, and shipping software.</p>
+                            <div class="card-footer">
+                                <a href="#register" class="btn btn-sm btn-primary">Register</a>
+                            </div>
+                        </div>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <!-- Gallery Section -->
+        <section id="gallery" class="section gallery-section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">Memories & Moments</span>
+                        <h2>Previous Event Highlights</h2>
+                        <p class="section-subtitle">
+                            Snapshots from hackathons, peer workshops, keynote talks, and cultural nights.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="gallery">
+                    <figure class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1519389950473-47ba0277781c?w=400"
+                            alt="Students collaborating during hackathon">
+                        <figcaption class="gallery-caption">Hackathon Team Sprint</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?w=400"
+                            alt="Students working together in a workshop">
+                        <figcaption class="gallery-caption">Peer Mentorship & Workshops</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1515169067868-5387ec356754?w=400"
+                            alt="Seminar audience in auditorium">
+                        <figcaption class="gallery-caption">Keynote & Seminar Hall</figcaption>
+                    </figure>
+
+                    <figure class="gallery-item">
+                        <img src="https://images.unsplash.com/photo-1492684223066-81342ee5ff30?w=400"
+                            alt="Evening festival stage and lights">
+                        <figcaption class="gallery-caption">Cultural Night Finale</figcaption>
+                    </figure>
+                </div>
+            </div>
+        </section>
+
+        <!-- Registration Section -->
+        <section id="register" class="section register-section">
+            <div class="container register-grid">
+                <div class="register-info">
+                    <span class="section-eyebrow">Student & Guest Entry</span>
+                    <h2>Register for Events</h2>
+                    <p>
+                        Reserve your spot for competitions, cultural showcases, and talks. Bring your college ID card
+                        to the check-in desk on event day.
+                    </p>
+
+                    <ul class="perks-list">
+                        <li>Priority check-in desk for pre-registered participants</li>
+                        <li>Workshop materials and participation certificates where applicable</li>
+                        <li>Access to campus food court and fest zones</li>
+                    </ul>
+
+                    <div class="info-callout">
+                        <strong>Check-in Tip:</strong> Arrive at least 15 minutes before your scheduled event slot.
+                    </div>
+                </div>
+
+                <div class="register-card">
+                    <form id="eventForm" action="#register" method="post">
+                        <div class="form-group">
+                            <label for="name">Full Name</label>
+                            <input type="text" id="name" name="name" placeholder="Full Name" required>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="email">Email Address</label>
+                            <input type="email" id="email" name="email" placeholder="Email Address" required>
+                        </div>
+
+                        <div class="form-row">
+                            <div class="form-group">
+                                <label for="department">Department / Branch</label>
+                                <select id="department" name="department">
+                                    <option value="Computer Science">Computer Science</option>
+                                    <option value="Electronics & Comm.">Electronics & Comm.</option>
+                                    <option value="Mechanical">Mechanical</option>
+                                    <option value="Design & Arts">Design & Arts</option>
+                                    <option value="Visitor / Guest">Visitor / Guest</option>
+                                </select>
+                            </div>
+
+                            <div class="form-group">
+                                <label for="ticketType">Participation Mode</label>
+                                <select id="ticketType" name="ticketType">
+                                    <option value="Participant">Participant</option>
+                                    <option value="Audience Pass">Audience Pass</option>
+                                </select>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label for="event">Select Event</label>
+                            <select id="event" name="event" required>
+                                <option value="">Select Event</option>
+                                <option value="Hackathon">Hackathon</option>
+                                <option value="Cultural Night">Cultural Night</option>
+                                <option value="Tech Seminar">Tech Seminar</option>
+                                <option value="BotWars Robotics Arena">BotWars Robotics Arena</option>
+                                <option value="Battle of the Bands">Battle of the Bands</option>
+                                <option value="Product & UX Leadership Talk">Product & UX Leadership Talk</option>
+                            </select>
+                        </div>
+
+                        <div class="form-check">
+                            <input type="checkbox" id="agreeRules" required>
+                            <label for="agreeRules">I agree to follow campus event conduct guidelines and check-in rules.</label>
+                        </div>
+
+                        <button type="submit" class="btn btn-primary btn-block">Register Now</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+
+        <!-- Contact Section -->
+        <section id="contact" class="section contact-section">
+            <div class="container">
+                <div class="section-header">
+                    <div>
+                        <span class="section-eyebrow">Helpdesk & Coordination</span>
+                        <h2>Contact Us</h2>
+                        <p class="section-subtitle">
+                            Have questions about team limits, sponsorship, or venue access? Reach out to the organizing team.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="contact-grid">
+                    <div class="contact-card">
+                        <h3>Event Helpdesk</h3>
+                        <p>Email: <a href="mailto:campusconnect@college.edu">campusconnect@college.edu</a></p>
+                        <p>Phone: <a href="tel:+919876543210">+91 9876543210</a></p>
+                    </div>
+
+                    <div class="contact-card">
+                        <h3>Student Coordinator Desk</h3>
+                        <p>Location: Student Activity Center, Ground Floor</p>
+                        <p>Hours: Mon – Sat, 9:00 AM – 6:00 PM</p>
+                    </div>
+
+                    <div class="contact-card">
+                        <h3>Venue & Campus Access</h3>
+                        <p>Main Gate Entry with Valid Student / Visitor ID</p>
+                        <p>Parking available near North Quad</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="container footer-inner">
+            <p>© 2026 CampusConnect | College Event Management</p>
+            <div class="footer-links">
+                <a href="#home">Home</a>
+                <a href="#events">Events</a>
+                <a href="#gallery">Gallery</a>
+                <a href="#register">Register</a>
+                <a href="#contact">Contact</a>
+                <a href="#top">Back to Top &uarr;</a>
+            </div>
+        </div>
+    </footer>
+
+</body>
+</html>
